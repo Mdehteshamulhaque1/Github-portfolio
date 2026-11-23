@@ -1,233 +1,136 @@
-import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
-import { FiGithub, FiLinkedin, FiMail, FiSend, FiTwitter } from 'react-icons/fi'
-import { SiLeetcode } from 'react-icons/si'
-import SectionHeading from '../components/SectionHeading'
+import { useState } from 'react'
+import { FiCheck, FiCopy, FiDownload } from 'react-icons/fi'
 
-const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_API_URL
+const ENDPOINT = import.meta.env.VITE_CONTACT_API_URL
+const EMPTY = { name: '', email: '', message: '', website: '' }
 
 function ContactSection({ profile }) {
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    message: '',
-    website: '',
-  })
-  const [status, setStatus] = useState('idle')
-  const [toast, setToast] = useState('')
+  const [form, setForm] = useState(EMPTY)
+  const [state, setState] = useState({ status: 'idle', note: '' })
+  const [copied, setCopied] = useState(false)
 
-  useEffect(() => {
-    if (!toast) {
-      return
+  const links = [
+    ['GitHub', profile.github],
+    ['LinkedIn', profile.linkedin],
+    ['LeetCode', profile.leetcode],
+    ['X', profile.twitter],
+  ].filter(([, href]) => href)
+
+  const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }))
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      window.location.href = `mailto:${profile.email}`
     }
-
-    const timeout = setTimeout(() => setToast(''), 2400)
-    return () => clearTimeout(timeout)
-  }, [toast])
-
-  function updateField(event) {
-    const { name, value } = event.target
-    setForm((prev) => ({ ...prev, [name]: value }))
   }
 
-  async function handleSubmit(event) {
-    event.preventDefault()
-
-    if (!form.name.trim() || !form.message.trim()) {
-      setStatus('error')
-      setToast('Please complete all required fields.')
-      return
-    }
-
-    if (!/^\S+@\S+\.\S+$/.test(form.email)) {
-      setStatus('error')
-      setToast('Please enter a valid email address.')
-      return
-    }
-
-    setStatus('loading')
-
-    const payload = {
-      ...form,
-      submittedAt: new Date().toISOString(),
-    }
-
-    if (!CONTACT_ENDPOINT) {
-      const subject = encodeURIComponent(`Portfolio Contact: ${form.name}`)
-      const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.email}`)
+  async function onSubmit(e) {
+    e.preventDefault()
+    if (!ENDPOINT) {
+      const subject = encodeURIComponent(`Hello from ${form.name}`)
+      const body = encodeURIComponent(`${form.message}\n\n${form.name}, ${form.email}`)
       window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
-      setStatus('success')
-      setToast('Message prepared in your email client.')
+      setState({ status: 'sent', note: 'Your email app has the message ready to send.' })
       return
     }
 
+    setState({ status: 'sending', note: '' })
     try {
-      const response = await fetch(CONTACT_ENDPOINT, {
+      const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...form, submittedAt: new Date().toISOString() }),
       })
-
-      if (!response.ok) {
-        throw new Error('Request failed')
-      }
-
-      setStatus('success')
-      setToast('Message sent successfully.')
-      setForm({ name: '', email: '', message: '', website: '' })
-    } catch (error) {
-      setStatus('error')
-      setToast('Something went wrong. Please try again.')
+      if (res.status === 429) throw new Error('Too many messages from this connection. Wait a minute, then send again.')
+      if (res.status === 422) throw new Error('Check the email address, and make sure the message is at least 10 characters.')
+      if (!res.ok) throw new Error(`The message did not go through. Email ${profile.email} directly instead.`)
+      setForm(EMPTY)
+      setState({ status: 'sent', note: `Message sent. I will reply to ${form.email}.` })
+    } catch (err) {
+      setState({ status: 'error', note: err.message })
     }
   }
 
   return (
-    <section id="contact" className="section-anchor px-4 pb-16 pt-16 md:px-6">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Contact"
-          title="Let’s discuss backend engineering opportunities"
-          subtitle="Open to backend development roles, API architecture discussions, and performance-focused collaboration."
-        />
-
-        <div className="shape-contact mx-auto grid max-w-2xl gap-3">
-          <motion.form
-            onSubmit={handleSubmit}
-            className="glass-card rounded-2xl p-4 md:p-5"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-          >
-            <div className="sr-only" aria-hidden="true">
-              <label htmlFor="website">Leave this field empty</label>
-              <input
-                id="website"
-                name="website"
-                type="text"
-                tabIndex="-1"
-                autoComplete="off"
-                value={form.website}
-                onChange={updateField}
-              />
-            </div>
-
-            <label className="mb-2 block text-sm font-semibold" htmlFor="name" style={{ color: 'var(--text)' }}>
-              Name
-            </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              required
-              value={form.name}
-              onChange={updateField}
-              className="mb-3 w-full rounded-xl px-4 py-2.5 text-sm outline-none transition"
-              style={{ border: '1px solid var(--line)', backgroundColor: 'var(--surface-strong)', color: 'var(--text)' }}
-            />
-
-            <label className="mb-2 block text-sm font-semibold" htmlFor="email" style={{ color: 'var(--text)' }}>
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              value={form.email}
-              onChange={updateField}
-              className="mb-3 w-full rounded-xl px-4 py-2.5 text-sm outline-none transition"
-              style={{ border: '1px solid var(--line)', backgroundColor: 'var(--surface-strong)', color: 'var(--text)' }}
-            />
-
-            <label className="mb-2 block text-sm font-semibold" htmlFor="message" style={{ color: 'var(--text)' }}>
-              Message
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              required
-              rows="4"
-              value={form.message}
-              onChange={updateField}
-              className="mb-3 w-full rounded-xl px-4 py-2.5 text-sm outline-none transition"
-              style={{ border: '1px solid var(--line)', backgroundColor: 'var(--surface-strong)', color: 'var(--text)' }}
-            />
-
-            <div className="mb-3 rounded-lg p-2.5" style={{ border: '1px solid var(--line)', backgroundColor: 'var(--surface-strong)' }}>
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em]" style={{ color: 'var(--text-muted)' }}>
-                Social Handles
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {profile.linkedin ? (
-                  <a
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pill inline-flex h-8 w-8 items-center justify-center rounded-lg"
-                    style={{ color: 'var(--text)' }}
-                    aria-label="LinkedIn"
-                  >
-                    <FiLinkedin />
-                  </a>
-                ) : null}
-                {profile.github ? (
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pill inline-flex h-8 w-8 items-center justify-center rounded-lg"
-                    style={{ color: 'var(--text)' }}
-                    aria-label="GitHub"
-                  >
-                    <FiGithub />
-                  </a>
-                ) : null}
-                {profile.twitter ? (
-                  <a
-                    href={profile.twitter}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pill inline-flex h-8 w-8 items-center justify-center rounded-lg"
-                    style={{ color: 'var(--text)' }}
-                    aria-label="Twitter"
-                  >
-                    <FiTwitter />
-                  </a>
-                ) : null}
-                {profile.leetcode ? (
-                  <a
-                    href={profile.leetcode}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="pill inline-flex h-8 w-8 items-center justify-center rounded-lg"
-                    style={{ color: 'var(--text)' }}
-                    aria-label="LeetCode"
-                  >
-                    <SiLeetcode />
-                  </a>
-                ) : null}
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="inline-flex items-center gap-2 rounded-xl bg-(--brand) px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 disabled:opacity-70"
-            >
-              <FiSend /> {status === 'loading' ? 'Sending...' : 'Send Message'}
+    <section id="contact" className="sec contact" aria-labelledby="contact-title">
+      <div className="wrap contact-grid">
+        <div>
+          <h2 id="contact-title" className="contact-title">
+            Hiring a backend engineer?
+          </h2>
+          <p className="contact-lede">
+            I am open to entry-level backend roles in {profile.location.split(',')[0]} or remote. Email is the fastest
+            way to reach me, or use the form.
+          </p>
+          <div className="mail-row">
+            <a className="mail" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            <button type="button" className="icon-btn" onClick={copyEmail} aria-label="Copy email address">
+              {copied ? <FiCheck size={16} /> : <FiCopy size={16} />}
             </button>
-
-            {status === 'success' ? <p className="mt-3 text-sm text-green-500">Message sent successfully.</p> : null}
-            {status === 'error' ? <p className="mt-3 text-sm text-red-500">Something went wrong. Please try again.</p> : null}
-          </motion.form>
-
+            <span className="sr-only" aria-live="polite">
+              {copied ? 'Email address copied' : ''}
+            </span>
+          </div>
+          <a href={profile.resumeFile} download className="btn btn-ghost">
+            <FiDownload size={15} aria-hidden="true" /> Download résumé
+          </a>
+          <ul className="contact-links">
+            {links.map(([label, href]) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noreferrer" className="link">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {toast ? (
-          <div className="fixed bottom-5 right-5 z-50 rounded-xl bg-(--text) px-4 py-3 text-sm font-semibold text-(--bg) shadow-xl">
-            {toast}
+        <form className="form" onSubmit={onSubmit} noValidate={false}>
+          <label>
+            Your name
+            <input required minLength={2} maxLength={80} value={form.name} onChange={update('name')} autoComplete="name" />
+          </label>
+          <label>
+            Your email
+            <input
+              required
+              type="email"
+              value={form.email}
+              onChange={update('email')}
+              autoComplete="email"
+            />
+          </label>
+          <label>
+            Message
+            <textarea
+              required
+              minLength={10}
+              maxLength={4000}
+              rows={5}
+              value={form.message}
+              onChange={update('message')}
+              placeholder="The role, the team, and what you are building"
+            />
+          </label>
+          <label className="hp" aria-hidden="true">
+            Website
+            <input tabIndex={-1} autoComplete="off" value={form.website} onChange={update('website')} />
+          </label>
+          <div className="form-foot">
+            <button type="submit" className="btn btn-primary" disabled={state.status === 'sending'}>
+              {state.status === 'sending' ? 'Sending…' : 'Send message'}
+            </button>
+            <p className={`form-note is-${state.status}`} role="status">
+              {state.note}
+            </p>
           </div>
-        ) : null}
+        </form>
       </div>
     </section>
   )

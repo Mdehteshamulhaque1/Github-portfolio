@@ -1,8 +1,23 @@
-function Footer() {
+import { useClock } from '../hooks/useClock'
+
+function Footer({ profile }) {
+  const time = useClock()
   return (
-    <footer className="border-t border-[var(--line)] px-4 py-6 text-center text-sm text-[var(--text-muted)] md:px-6">
-      <p className="font-medium text-[var(--text)]">Developed with Smile ❤️😊</p>
-      <p className="mt-2">Copyright © 2026 Ehteshamul. All rights reserved.</p>
+    <footer className="footer">
+      <div className="wrap footer-inner">
+        <p>
+          {profile.name}, {new Date().getFullYear()}. Built with React and FastAPI. {time} in {profile.location}.
+        </p>
+        <p className="footer-links">
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          <a href="#home">Back to top</a>
+        </p>
+      </div>
     </footer>
   )
 }

@@ -1,17 +1,16 @@
 import { FiMoon, FiSun } from 'react-icons/fi'
 
 function ThemeToggle({ theme, onToggle }) {
-  const isLight = theme === 'light'
-
+  const dark = theme === 'dark'
   return (
     <button
       type="button"
-      className="pill inline-flex h-11 w-11 items-center justify-center rounded-xl text-xl transition hover:scale-[1.04]"
-      style={{ color: 'var(--text)' }}
+      className="icon-btn"
       onClick={onToggle}
-      aria-label="Toggle color theme"
+      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={dark ? 'Light theme' : 'Dark theme'}
     >
-      {isLight ? <FiMoon /> : <FiSun />}
+      {dark ? <FiSun size={16} /> : <FiMoon size={16} />}
     </button>
   )
 }

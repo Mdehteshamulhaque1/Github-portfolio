@@ -1,122 +1,88 @@
-import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { FiMenu, FiX } from 'react-icons/fi'
 import ThemeToggle from './ThemeToggle'
+import { useClock } from '../hooks/useClock'
 
 const links = [
   ['About', '#about'],
-  ['Skills', '#skills'],
-  ['AI', '#ai'],
-  ['Projects', '#projects'],
-  ['Architecture', '#system-design'],
+  ['Work', '#work'],
+  ['Experience', '#experience'],
   ['Contact', '#contact'],
 ]
 
-function Navigation({ theme, onToggleTheme }) {
+function Navigation({ theme, onToggleTheme, name, availability }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
+  const time = useClock()
 
   useEffect(() => {
-    const sectionIds = links.map(([, href]) => href.slice(1))
-
-    function handleScroll() {
+    const ids = links.map(([, href]) => href.slice(1))
+    function onScroll() {
       let current = ''
-      for (const id of sectionIds) {
+      for (const id of ids) {
         const el = document.getElementById(id)
-        if (el && el.getBoundingClientRect().top <= 140) {
-          current = id
-        }
+        if (el && el.getBoundingClientRect().top <= 120) current = id
       }
       setActive(current)
     }
-
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('resize', handleScroll)
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('resize', handleScroll)
-    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  function handleNavClick() {
-    setOpen(false)
-  }
+  const initials = name
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
 
   return (
-    <motion.header
-      className="sticky top-0 z-40 backdrop-blur-lg"
-      style={{ borderBottom: '1px solid var(--line)', backgroundColor: 'var(--surface)' }}
-      initial={{ y: -80 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 md:px-6">
-        <a href="#home" className="text-base font-semibold tracking-wide" style={{ color: 'var(--text)' }}>
-          Backend.Engineer
+    <header className="nav">
+      <div className="wrap nav-inner">
+        <a href="#home" className="brand" aria-label={`${name}, back to top`}>
+          <span className="brand-mark" aria-hidden="true">
+            {initials}
+          </span>
+          <span className="brand-name">{name}</span>
         </a>
 
-        <nav className="hidden items-center gap-5 md:flex">
-          {links.map(([label, href]) => {
-            const isActive = active === href.slice(1)
-            return (
-              <a
-                key={label}
-                href={href}
-                className="relative text-sm font-semibold transition"
-                style={{ color: isActive ? 'var(--brand)' : 'var(--text-muted)' }}
-              >
-                <span className="relative">
-                  {label}
-                  {isActive ? (
-                    <motion.span
-                      layoutId="nav-active"
-                      className="absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full"
-                      style={{ backgroundColor: 'var(--brand)' }}
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    />
-                  ) : null}
-                </span>
-              </a>
-            )
-          })}
+        <nav className="navlinks" aria-label="Sections">
+          {links.map(([label, href]) => (
+            <a key={href} href={href} aria-current={active === href.slice(1) ? 'true' : undefined}>
+              {label}
+            </a>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="nav-right">
+          <span className="status" title="Availability and local time in New Delhi">
+            <i aria-hidden="true" />
+            {availability}
+            <span className="status-time">, {time} IST</span>
+          </span>
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button
             type="button"
-            className="pill inline-flex h-11 w-11 items-center justify-center rounded-xl text-lg md:hidden"
-            style={{ color: 'var(--text)' }}
-            onClick={() => setOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
+            className="icon-btn menu-btn"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
           >
-            {open ? <FiX /> : <FiMenu />}
+            {open ? <FiX size={17} /> : <FiMenu size={17} />}
           </button>
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </div>
       </div>
 
       {open ? (
-        <div className="mx-auto w-full max-w-6xl px-4 py-3 md:hidden" style={{ borderTop: '1px solid var(--line)' }}>
-          <nav className="flex flex-col gap-2">
-            {links.map(([label, href]) => {
-              const isActive = active === href.slice(1)
-              return (
-                <a
-                  key={`mobile-${label}`}
-                  href={href}
-                  onClick={handleNavClick}
-                  className="rounded-lg px-2 py-2 text-sm font-semibold transition"
-                  style={{ color: isActive ? 'var(--brand)' : 'var(--text-muted)' }}
-                >
-                  {label}
-                </a>
-              )
-            })}
-          </nav>
-        </div>
+        <nav className="wrap mobile-menu" aria-label="Sections">
+          {links.map(([label, href]) => (
+            <a key={href} href={href} onClick={() => setOpen(false)}>
+              {label}
+            </a>
+          ))}
+        </nav>
       ) : null}
-    </motion.header>
+    </header>
   )
 }
 

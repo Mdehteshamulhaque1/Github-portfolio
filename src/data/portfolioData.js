@@ -1,519 +1,347 @@
+// Single source of truth for every word on the site.
+// Facts here come from public/resume.pdf and the two project READMEs.
+
 export const profile = {
   name: import.meta.env.VITE_FULL_NAME || 'Ehteshamul Haque',
   location: import.meta.env.VITE_LOCATION || 'New Delhi, India',
-  role: 'Python Backend Engineer | FastAPI · Flask · Django | MySQL · MongoDB | Applied AI',
+  title: 'Python backend engineer',
   photo: import.meta.env.VITE_PROFILE_PHOTO || '/profile-photo.jpg',
-  tagline:
-    'I build efficient backend systems that improve performance, stay maintainable, and support growth with clean API design.',
-  objective:
-    'Design and build scalable backend services and efficient APIs with Python, FastAPI, Flask, and Django, applying AI-driven insights for practical use cases in finance and secure digital systems.',
   email: import.meta.env.VITE_CONTACT_EMAIL || 'ehteshamulhaque736@gmail.com',
-  github:
-    import.meta.env.VITE_GITHUB_PROFILE || 'https://github.com/Mdehteshamulhaque1',
-  linkedin:
-    import.meta.env.VITE_LINKEDIN_PROFILE ||
-    'https://www.linkedin.com/in/mdehteshamulhaque',
+  github: import.meta.env.VITE_GITHUB_PROFILE || 'https://github.com/Mdehteshamulhaque1',
+  linkedin: import.meta.env.VITE_LINKEDIN_PROFILE || 'https://www.linkedin.com/in/mdehteshamulhaque',
   twitter: import.meta.env.VITE_TWITTER_PROFILE || 'https://x.com/Mdehteshamulhq',
-  leetcode:
-    import.meta.env.VITE_LEETCODE_PROFILE || 'https://leetcode.com/u/Mdehteshamulhaque/',
-  githubUsername: import.meta.env.VITE_GITHUB_USERNAME || 'Mdehteshamulhaque1',
+  leetcode: import.meta.env.VITE_LEETCODE_PROFILE || 'https://leetcode.com/u/Mdehteshamulhaque/',
   resumeFile: import.meta.env.VITE_RESUME_FILE || '/resume.pdf',
+  availability: 'Open to work',
+  headline:
+    'I build APIs that stay fast and safe under load: caching and rate limits in front, clean data models behind, and tests and CI around all of it.',
+  about: [
+    'I am a Python backend engineer and a 2026 B.Tech CSE graduate. I like the layer between a request and the database: how it is authenticated, throttled, cached, stored, and traced, and how to prove it works with numbers instead of adjectives.',
+    'My two main projects show that from two sides. API Optimizer is about speed and cost: an AI answer gateway whose shared semantic cache answers repeat questions 3.3× faster at zero model cost, with Esone, a search app, running on top of it. AdmitOne is about trust: a multi-tenant visitor platform with signed, single-use QR passes and a full audit trail. Both are deployed on Render, Vercel, and Supabase and tested in CI, and the gateway also runs on Kubernetes with autoscaling.',
+  ],
+  facts: [
+    { label: 'Based in', value: 'New Delhi, India' },
+    { label: 'Education', value: 'B.Tech in Computer Science, I.K. Gujral Punjab Technical University, 2022 to 2026' },
+    { label: 'Training', value: 'Python Developer Trainee, QSpiders, 2026' },
+    { label: 'Looking for', value: 'Entry-level backend engineering roles, on site or remote' },
+  ],
 }
 
-export const resumeHighlights = [
-  {
-    title: 'Core Focus',
-    detail: 'Python backend development, efficient APIs, and reliable data workflows.',
-  },
-  {
-    title: 'Engineering Strength',
-    detail: 'Performance optimization, database handling, and secure service design.',
-  },
-  {
-    title: 'Delivery Style',
-    detail: 'Clean architecture, practical problem solving, and recruiter-ready project execution.',
-  },
+// Headline numbers under the hero map. Only measured or countable facts.
+export const highlights = [
+  { value: '4.2 → 1.3 s', label: 'median AI answer time on a cache hit, at ₹0 model cost' },
+  { value: '24,682', label: 'real requests logged through API Optimizer' },
+  { value: '528+', label: 'automated tests across both projects, run in CI' },
+  { value: '0 of 37,349', label: 'requests failed at 150 rps on Kubernetes, autoscaled 2 → 4 pods' },
 ]
 
-export const careerTimeline = [
-  {
-    phase: 'Foundation',
-    period: '2022-2023',
-    summary: 'Built programming fundamentals in C, C++, Python, SQL, and data modeling.',
-  },
-  {
-    phase: 'Backend Training',
-    period: '2024-2025',
-    summary: 'Developed backend services with FastAPI, Flask, and Django using API-first practices.',
-  },
-  {
-    phase: 'Applied Projects',
-    period: '2025-2026',
-    summary: 'Built performance-focused backend projects and data-processing systems with practical impact.',
-  },
-  {
-    phase: 'Scaling Focus',
-    period: 'Now',
-    summary: 'Focusing on reliable backend architecture, applied AI learning, and production-ready engineering habits.',
-  },
+// Toolbox, grouped by the same layers as the platform map.
+export const toolbox = [
+  { layer: 'Edge and auth', items: ['FastAPI', 'Django REST Framework', 'Flask', 'JWT and bcrypt', 'RBAC', 'Rate limiting'] },
+  { layer: 'Process', items: ['Python', 'SQL', 'SQLAlchemy 2 (async)', 'Pydantic v2', 'Google Gemini', 'RAG with ChromaDB'] },
+  { layer: 'Store', items: ['PostgreSQL', 'MySQL', 'Redis', 'Supabase', 'Alembic migrations'] },
+  { layer: 'Ship and observe', items: ['Docker', 'Kubernetes (k3d)', 'GitHub Actions', 'Render and Vercel', 'pytest and k6', 'Prometheus'] },
 ]
 
-export const skills = {
-  Languages: ['Python', 'C++', 'C'],
-  Backend: ['FastAPI', 'Flask', 'Django'],
-  Database: ['SQL', 'MySQL', 'MongoDB'],
-  Tools: ['Git & GitHub', 'VS Code'],
-  Concepts: ['REST APIs', 'Authentication', 'DSA'],
-}
+/* ------------------------------------------------------------------
+   Platform map: both projects on one diagram. Columns are layers;
+   each project lights up its own route. row is the vertical slot.
+   ------------------------------------------------------------------ */
+export const mapLayers = ['Sources', 'Edge', 'Process', 'Store', 'Serve']
 
-export const skillLevels = {
-  Python: 88,
-  'C++': 72,
-  C: 72,
-  FastAPI: 82,
-  Flask: 70,
-  Django: 65,
-  SQL: 82,
-  MySQL: 80,
-  MongoDB: 68,
-  'Git & GitHub': 78,
-  'VS Code': 75,
-  'REST APIs': 84,
-  Authentication: 72,
-  DSA: 68,
-}
+export const mapNodes = [
+  // API Optimizer
+  { id: 'esone', label: 'Esone users', col: 0, row: 0 },
+  { id: 'admin', label: 'Admin dashboard', col: 0, row: 1.5 },
+  { id: 'gw', label: 'Auth + rate limits', col: 1, row: 0.75 },
+  { id: 'cache', label: 'Exact + semantic cache', col: 2, row: 0 },
+  { id: 'llm', label: 'Gemini + web fallback', col: 2, row: 1.25 },
+  { id: 'redis', label: 'Redis', col: 3, row: 0 },
+  { id: 'postgres', label: 'Supabase Postgres', col: 3, row: 1.25 },
+  { id: 'answer', label: 'Answer, ₹0 on a hit', col: 4, row: 0 },
+  { id: 'billing', label: 'Per-user billing', col: 4, row: 1 },
+  { id: 'analytics', label: 'Latency analytics', col: 4, row: 1.75 },
+
+  // AdmitOne
+  { id: 'visitors', label: 'Visitors', col: 0, row: 2.75 },
+  { id: 'staff', label: 'Staff, 3 roles', col: 0, row: 3.75 },
+  { id: 'signup', label: 'Throttled sign-up', col: 1, row: 2.75 },
+  { id: 'jwt', label: 'SimpleJWT + RBAC', col: 1, row: 3.75 },
+  { id: 'lifecycle', label: 'Visit lifecycle', col: 2, row: 3.25 },
+  { id: 'pg2', label: 'Supabase Postgres', col: 3, row: 2.75 },
+  { id: 'audit', label: 'Audit log', col: 3, row: 3.75 },
+  { id: 'qr', label: 'Signed QR pass', col: 4, row: 2.75 },
+  { id: 'reports', label: 'Reports and CSV', col: 4, row: 3.75 },
+]
 
 export const projects = [
   {
-    id: 'payflow',
-    title: 'Payflow — Payment Reconciliation Engine',
-    category: 'Fintech · Reconciliation',
-    icon: 'credit-card',
-    flow: ['Gateway Events', 'Queue', 'Reconciliation Worker', 'Rule Matcher', 'Audit Ledger'],
-    problem:
-      'Payment records from multiple gateways drifted out of sync, forcing slow manual reconciliation, delayed settlements, and gaps in the audit trail.',
-    architecture:
-      'Gateway events are pushed into a queue, a reconciliation worker picks them up, and a deterministic rule matcher resolves each transaction against settlement rules. Every outcome is written to an auditable ledger so the full lifecycle stays visible and retries never create duplicates.',
-    backend: [
-      'FastAPI service with Pydantic schema-first validation on ingestion and settlement endpoints',
-      'Queue-backed ingestion decouples event producers from the reconciliation worker',
-      'Idempotent reprocessing keyed on the event identity — re-runs never duplicate settlements',
-      'Deterministic rule matcher resolves by order ID, amount, currency, and timestamp window',
+    id: 'api-optimizer',
+    name: 'API Optimizer',
+    kind: 'AI answer gateway with a shared semantic cache',
+    period: '2026, sole developer',
+    summary:
+      'A FastAPI gateway that sits in front of AI apps. It caches answers, rate-limits by tier, routes model calls with fallback, masks personal data, bills each user, and shows it all on a Next.js dashboard. Esone, a search app, is the live proof: every question it gets goes through the gateway.',
+    status: 'Live demo',
+    stack: ['FastAPI', 'Redis', 'PostgreSQL', 'SQLAlchemy 2', 'Google Gemini', 'ChromaDB', 'Next.js 14', 'Docker', 'Kubernetes', 'k6', 'GitHub Actions'],
+    links: [
+      { label: 'Try Esone', href: 'https://test-api-cyan-seven.vercel.app/', primary: true },
+      { label: 'Admin dashboard', href: 'https://api-latency-reducer.vercel.app/' },
+      { label: 'Gateway source', href: 'https://github.com/Mdehteshamulhaque1/API-Latency-reducer', github: true },
+      { label: 'Esone source', href: 'https://github.com/Mdehteshamulhaque1/Test.API', github: true },
     ],
-    database: [
-      'MySQL relational schema for transactions, settlement rules, and status history',
-      'Indexed high-traffic lookups on order ID and event key to keep matching fast',
-      'Audit ledger table records every status change for full traceability',
+    linkNote: 'Free Render servers sleep, so the first request can take up to a minute.',
+    edges: [
+      ['esone', 'gw'],
+      ['admin', 'gw'],
+      ['gw', 'cache'],
+      ['cache', 'redis'],
+      ['redis', 'answer'],
+      ['gw', 'llm', 'miss'],
+      ['llm', 'postgres'],
+      ['postgres', 'billing'],
+      ['postgres', 'analytics'],
+    ],
+    outcomes: [
+      'Repeat questions answered in 1.3 s instead of 4.2 s, at ₹0 model cost',
+      'On Kubernetes: 37,349 of 37,349 requests at 150 rps, p95 11.9 ms, autoscaled 2 → 4 pods',
+      '288 automated tests, 64 API routes, 12 database migrations',
+    ],
+    problem:
+      'AI apps pay for the same answer again and again and make users wait 4 to 10 seconds for it. They have no defence against bots, provider outages, or users pasting phone numbers into prompts, and nobody can say which user cost how much.',
+    approach:
+      'Put one gateway in front of the model. Every question passes rate limits, then an exact cache, then a semantic cache. Only a true miss reaches Gemini, under a Redis lock so duplicate questions wait for one answer. Fresh answers are stored, billed to the user, and logged for the dashboard.',
+    hardParts: [
+      'A semantic cache that never reuses a wrong answer: “population in 2010” must not match “2020”',
+      'A cache stampede: 100 people asking the same new question should cause one model call, not 100',
+      'Per-user analytics without personal data: telemetry carries only an ID like esone:7',
+    ],
+    features: [
+      'Rule-based Redis response cache',
+      'Shared semantic answer cache',
+      'Token-bucket rate limits in a Redis Lua script: 60, 300, 1,000 a minute',
+      'JWT with a Redis revocation denylist',
+      'Admin, operator, and viewer roles',
+      'LLM gateway: retries, fallback model, circuit breaker',
+      'Guardrails: prompt-injection blocking, PII masking',
+      'RAG knowledge base on ChromaDB',
+      'Assistant grounded on measured metrics',
+      'p50, p95, p99 latency via SQL window functions',
+      'JSON logs with a correlation ID on every line',
+      'Per-user token billing in rupees',
+      'Monitoring another service: telemetry ingest or reverse proxy',
+      'Kubernetes: Ingress, autoscaling, health probes',
+    ],
+    stages: [
+      { name: 'Exact cache', detail: 'The question’s hash is looked up in Redis. A hit returns in milliseconds at ₹0.' },
+      { name: 'Semantic cache', detail: 'Embedding match at 0.92 similarity, with a lexical fallback. Numbers, dates, and words like “today” must agree.' },
+      { name: 'Model', detail: 'Under a Redis lock, Gemini answers from its own knowledge or says UNKNOWN. A fallback model covers outages.' },
+      { name: 'Web', detail: 'On UNKNOWN: Wikipedia, then DuckDuckGo and Wikidata, then Brave or Google, trusted domains first.' },
+      { name: 'Store and bill', detail: 'Cached for 2 hours (10 minutes if time-sensitive, never if it holds PII). Tokens, latency, and cost are logged; only fresh answers are billed.' },
+    ],
+    data: [
+      'PostgreSQL on Supabase, versioned by 12 Alembic migrations: users, api_logs, answer_logs, ai_request_logs, guardrail_events, cache_rules, end_users, documents',
+      'Redis holds cached answers, rate-limit buckets, stampede locks, and the last hour of questions. If it goes down, the gateway fails open',
+      'ChromaDB stores document vectors for the RAG knowledge base',
+      'Prometheus metrics at /metrics; a 13-page Next.js dashboard reads the rest',
     ],
     apis: [
-      { method: 'POST', path: '/api/events/ingest', detail: 'Accept gateway events into the queue' },
-      { method: 'POST', path: '/api/events/reprocess', detail: 'Trigger idempotent reprocessing' },
-      { method: 'GET', path: '/api/settlements/{txn_id}', detail: 'Settlement status lookup' },
-      { method: 'GET', path: '/api/audit/{txn_id}', detail: 'Full ledger trail for a transaction' },
+      { method: 'POST', path: '/api/v1/answers', detail: 'Answer a question through the cache pipeline' },
+      { method: 'GET', path: '/api/v1/answers/stats', detail: 'Hit rate, latency, and cost; optional ?end_user=' },
+      { method: 'POST', path: '/api/v1/ingest/requests', detail: 'Batched request telemetry from Esone' },
+      { method: 'POST', path: '/api/v1/knowledge-base/ask', detail: 'Grounded answer from uploaded documents' },
+      { method: 'GET', path: '/metrics', detail: 'Prometheus metrics' },
     ],
-    challenges: [
-      'Handling duplicate and out-of-order events arriving from multiple gateways',
-      'Keeping reconciliation deterministic and verifiable across re-runs',
-      'Scaling ingestion without blocking settlement processing',
+    deploy: [
+      { part: 'Gateway API', host: 'Render', tech: 'FastAPI in a non-root Docker image, Redis on Render Key Value' },
+      { part: 'Admin dashboard', host: 'Vercel', tech: 'Next.js 14, TypeScript, Tailwind, Recharts' },
+      { part: 'Esone API', host: 'Render', tech: 'FastAPI with JWT and its own Supabase database' },
+      { part: 'Esone web', host: 'Vercel', tech: 'Jinja2 and TypeScript, built to static HTML' },
+      { part: 'Gateway cluster', host: 'Kubernetes (k3d)', tech: 'Traefik Ingress, 2 to 4 autoscaled pods, PostgreSQL 16 on a 1 Gi volume, Redis 7' },
     ],
-    results: [
-      'Deterministic matching on every attempt',
-      'Zero duplicate settlements via idempotent reprocessing',
-      'Auditable trail for every settlement change',
+    kubernetes: {
+      intro:
+        'The gateway also runs on a local Kubernetes cluster (k3d) with PostgreSQL, Redis, a Traefik Ingress, and a Horizontal Pod Autoscaler. It all runs on one laptop, with no cloud account.',
+      topology: [
+        { name: 'Browser or k6', detail: 'localhost:8085' },
+        { name: 'Traefik Ingress', detail: 'routes / to the gateway' },
+        { name: 'Gateway pods', detail: '2 to 4, autoscaled at 50% CPU' },
+        { name: 'PostgreSQL 16', detail: '1 Gi persistent volume' },
+        { name: 'Redis 7', detail: 'cache and rate limits' },
+      ],
+      test:
+        'k6 for 5.5 minutes, ramping to 150 requests a second and holding for 3 minutes, against /api/v1/health. Each request checks the database and Redis and writes one analytics row. Laptop numbers, not production ones.',
+      runs: {
+        columns: ['Run 1: DB pool 5 + 2', 'Run 2: DB pool 10 + 5'],
+        rows: [
+          { label: 'Requests completed', values: ['30,474 of 37,349', '37,349 of 37,349'] },
+          { label: 'Failed requests', values: ['56, plus uncaught DB failures', '0'] },
+          { label: 'Database healthy check', values: ['not checked', '100%'] },
+          { label: 'p95 latency', values: ['17.9 ms', '11.9 ms'] },
+          { label: 'Max latency', values: ['30.5 s', '0.22 s'] },
+          { label: 'Pool timeout errors', values: ['hundreds', '0'] },
+          { label: 'Autoscaling', values: ['2 → 4 pods', '2 → 4 → 2 pods'] },
+        ],
+      },
+      story:
+        'Run 1 passed the k6 thresholds, but the logs showed the connection pool running out: each request used the database twice, so 7 connections per pod could not keep up at 150 requests a second and some waited 30 seconds. The health endpoint also returned 200 when its database check failed, so I made the test assert “database: healthy”. Raising the pool size in the ConfigMap, with no code change, fixed it.',
+      decisions: [
+        'Secrets (passwords, JWT key, DB URL) are created with kubectl and never committed; other settings live in a ConfigMap.',
+        'Readiness checks /api/v1/health; liveness only checks the port, so a short database outage does not restart every gateway pod. Deleting the Postgres pod left the gateways at 0 restarts, and the data survived on the volume.',
+        'Rolling updates bring up one pod at a time, so the migration that runs at startup never runs twice at once.',
+        'Pool math: (10 + 5 overflow) × 4 pods = 60 connections, under PostgreSQL’s limit of 100.',
+      ],
+      screenshots: [
+        { src: '/hpa-scaling.png', alt: 'kubectl output listing two gateway pods, Postgres, Redis, the Traefik Ingress, the autoscaler at 2 replicas, and a bound 1 Gi volume', caption: 'Cluster overview: pods, services, Ingress, autoscaler, volume' },
+        { src: '/hpa-events.png', alt: 'Autoscaler events: new size 3 and 4 because CPU was above target, then back to 2 when all metrics were below target', caption: 'Autoscaler events: 2 → 3 → 4 → 2 pods' },
+        { src: '/k6-summary.png', alt: 'k6 summary: 37,349 requests, 0% failed, p95 11.92 ms, all checks passed', caption: 'k6 run 2: 0 failures, p95 11.92 ms' },
+        { src: '/health-ingress.png', alt: 'Browser showing the health endpoint through the Ingress: status, database and Redis all healthy', caption: 'Health through the Ingress: database and Redis healthy' },
+      ],
+    },
+    benchmark: {
+      title: 'Measured, uncached versus cached',
+      beforeLabel: 'Uncached',
+      afterLabel: 'Cached',
+      note: 'Answer time: medians of 70 real answers in the production database. Latency and throughput: k6, 10 virtual users for 30 seconds against an endpoint that simulates a 150 ms upstream call.',
+      metrics: [
+        { label: 'Answer time', unit: 's', before: 4.2, after: 1.3, better: 'lower', delta: '3.3× faster' },
+        { label: 'Average latency', unit: 'ms', before: 183, after: 7.5, better: 'lower', delta: '24× faster' },
+        { label: 'Throughput', unit: 'rps', before: 35, after: 91, better: 'higher', delta: '2.6× more' },
+      ],
+    },
+    writeup: [
+      {
+        heading: 'Numbers must agree',
+        text: 'Two questions share an answer only if they are semantically close and every number, date, and word like “today” matches. “Population in 2010” never gets the 2020 answer.',
+      },
+      {
+        heading: 'One call per new question',
+        text: 'When many people ask the same new question at once, a Redis lock lets one request call the model while the rest wait and read its cached answer.',
+      },
+      {
+        heading: 'Fail open',
+        text: 'If Redis goes down, caching and rate limits step aside instead of failing. The app gets slower, but it keeps answering.',
+      },
+      {
+        heading: 'IDs, not identities',
+        text: 'Esone’s telemetry carries only an ID such as esone:7, never a name or email, yet the dashboard can still show one user’s activity and charges.',
+      },
+      {
+        heading: 'Real questions, not noise',
+        text: 'Of 60 logged requests, only 17 were real questions; the rest were logins and page loads. The dashboard got a separate Real queries section for the ones that matter.',
+      },
+      {
+        heading: 'CORS outermost',
+        text: 'CORS wraps every other middleware, so even a 429 rate-limit response reaches the browser with the right headers and a readable “try again in X s”.',
+      },
     ],
-    stack: ['Python', 'FastAPI', 'MySQL', 'Redis'],
-    stackPercentages: [
-      { language: 'Python', percentage: 65 },
-      { language: 'FastAPI', percentage: 20 },
-      { language: 'MySQL', percentage: 10 },
-      { language: 'Redis', percentage: 5 },
-    ],
-    github: import.meta.env.VITE_PROJECT1_GITHUB || '',
-    demo: '',
   },
   {
-    id: 'infersight',
-    title: 'Infersight — Social Media Insights System',
-    category: 'Data Processing · Insights',
-    icon: 'chart',
-    flow: ['Data Ingestion', 'Cleaning & Normalization', 'Sentiment Analysis', 'Trend Aggregation', 'Insights API'],
-    problem:
-      'Raw social media data needed to be processed efficiently so useful trends, sentiment shifts, and user behavior signals could be extracted at scale.',
-    architecture:
-      'A staged backend pipeline — ingestion, cleaning and normalization, sentiment analysis, and trend aggregation — turns noisy social data into signals that are exposed through a clean insights API. Each stage is isolated so it can scale or be replaced independently.',
-    backend: [
-      'Staged Python pipeline separates ingestion, cleaning, and analysis',
-      'Text normalization handles casing, whitespace, URLs, and noise before scoring',
-      'Sentiment scoring and trend aggregation surface signals from raw posts',
-      'Insights API returns processed data as clean, readable outputs',
+    id: 'admitone',
+    name: 'AdmitOne',
+    kind: 'Multi-tenant visitor and gate access platform',
+    period: 'Jul to Oct 2026',
+    summary:
+      'Digitizes visitor registration, host approval, and QR check-in for organizations. Every visit moves through a controlled lifecycle, and every action lands in an audit log.',
+    status: 'Live demo',
+    stack: ['Django REST Framework', 'PostgreSQL', 'SimpleJWT', 'Supabase', 'Render', 'React + TypeScript'],
+    links: [
+      { label: 'Open live demo', href: 'https://securegate-frontend.vercel.app/', primary: true },
+      { label: 'Source', href: 'https://github.com/Mdehteshamulhaque1/Secure_Gate', github: true },
     ],
-    database: [
-      'Structured storage for cleaned posts, sentiment scores, and aggregated trends',
-      'Batch-friendly writes sized for high-volume ingestion',
-      'Pagination-friendly query patterns for the insights API',
+    edges: [
+      ['visitors', 'signup'],
+      ['staff', 'jwt'],
+      ['signup', 'lifecycle'],
+      ['jwt', 'lifecycle'],
+      ['lifecycle', 'pg2'],
+      ['lifecycle', 'audit'],
+      ['pg2', 'qr'],
+      ['audit', 'reports'],
+    ],
+    outcomes: [
+      'Signed QR passes: single use, 120-minute expiry',
+      '3-role RBAC with organization-scoped data',
+      '240+ automated tests; deployed on Render and Supabase',
+    ],
+    problem:
+      'Paper visitor books and verbal approvals leave no reliable record of who came in, who let them in, or when they left, and a printed pass is easy to copy.',
+    approach:
+      'Model each visit as a state machine: register, approve, issue QR, verify, check in, check out, audit. A pass is issued only after approval, signed on the server, and marked used in the same transaction that checks the visitor in.',
+    hardParts: [
+      'Stopping one QR pass from being used twice under concurrent scans',
+      'Scoping every query to the acting user’s organization',
+      'Locking out brute-force logins (5 failures, 15 minutes) without locking out staff',
+    ],
+    stages: [
+      { name: 'Register', detail: 'Pre-registration or walk-in. Public sign-up is throttled to 10 per minute per IP.' },
+      { name: 'Approve', detail: 'A host or admin approves or rejects the pending visit.' },
+      { name: 'Issue', detail: 'HMAC-SHA256 signs the visit, organization, and token. The pass expires in 120 minutes.' },
+      { name: 'Verify', detail: 'Security scans the pass: signature, unused, unexpired, and the visit in the right state.' },
+      { name: 'Check in and out', detail: 'The pass is marked used in the same transaction as the state change, then audited.' },
+    ],
+    data: [
+      'PostgreSQL on Supabase: organizations own buildings, visitors, visits, blacklists, and audit logs',
+      'Each visit has one QR pass that stores the signed token, expiry, and usage state',
+      'The audit log records action, entity, actor, IP, and timestamp',
+      'Argon2 password hashing; rotated refresh tokens are blacklisted',
     ],
     apis: [
-      { method: 'GET', path: '/api/insights/trends', detail: 'Current trending topics and keywords' },
-      { method: 'GET', path: '/api/insights/sentiment', detail: 'Sentiment distribution over time' },
-      { method: 'GET', path: '/api/insights/posts', detail: 'Paginated cleaned post feed' },
+      { method: 'POST', path: '/api/visits/register/', detail: 'Pre-register a visitor and a visit' },
+      { method: 'POST', path: '/api/visits/{id}/approve/', detail: 'Approve the visit and issue a signed QR' },
+      { method: 'POST', path: '/api/visits/{id}/checkin/', detail: 'Check in by QR, single use' },
+      { method: 'POST', path: '/api/visits/{id}/checkout/', detail: 'Check out and close the visit' },
+      { method: 'GET', path: '/api/reports/export/?period=weekly', detail: 'CSV export for a period' },
     ],
-    challenges: [
-      'Handling noisy, unstructured, high-volume input without skewing results',
-      'Keeping downstream sentiment scoring consistent after cleaning',
-      'Aggregating signals so analysts do not review every raw post',
+    writeup: [
+      {
+        heading: 'Why sign the pass',
+        text: 'The QR holds only a token and an HMAC signature. Without the server’s key a forged or edited pass fails verification, and a copied pass fails because it is already marked used.',
+      },
+      {
+        heading: 'One tenant never sees another',
+        text: 'Querysets, host lists, and building lists are scoped to the user’s organization, and the visit action service checks the actor’s organization again before any state change.',
+      },
+      {
+        heading: 'Hardened and shipped',
+        text: 'API throttles (100 an hour anonymous, 1,000 authenticated), HSTS, CSP, and a CORS allowlist. 240+ tests run in GitHub Actions; the API runs on Render, the database on Supabase, and the React app on Vercel.',
+      },
     ],
-    results: [
-      'Data-heavy workflows handled efficiently',
-      'Raw inputs turned into actionable insights',
-      'Backend focused on speed and clarity',
-    ],
-    stack: ['Python', 'APIs', 'Data Processing'],
-    stackPercentages: [
-      { language: 'Python', percentage: 75 },
-      { language: 'APIs', percentage: 15 },
-      { language: 'Data Processing', percentage: 10 },
-    ],
-    github: import.meta.env.VITE_PROJECT2_GITHUB || '',
-    demo: '',
-  },
-  {
-    id: 'api-latency-reducer',
-    title: 'API Latency Reducer',
-    category: 'API Performance',
-    icon: 'zap',
-    flow: ['Client Request', 'API Gateway', 'FastAPI Service', 'Redis Cache', 'MySQL'],
-    problem:
-      'Repeated requests were slowing down API responses and making the backend less efficient under load.',
-    architecture:
-      'Requests enter through an API gateway, fast reads are served cache-first from Redis, and MySQL is only queried on a cache miss. High-traffic read paths were profiled and tuned so the data layer scales with traffic instead of against it.',
-    backend: [
-      'Cache-first FastAPI service — repeated reads served from Redis',
-      'Streamlined request handling: validation early, redundant processing removed',
-      'Split service layer so each endpoint only does the work it needs',
-      'Profiled and tuned the highest-traffic read paths',
-    ],
-    database: [
-      'Indexes added where queries scanned too much data',
-      'Expensive joins restructured on read-heavy paths',
-      'Cache invalidation strategy keeps responses consistent',
-    ],
-    apis: [
-      { method: 'GET', path: '/api/resources', detail: 'Cache-first list endpoint' },
-      { method: 'GET', path: '/api/resources/{id}', detail: 'Cached single-resource lookup' },
-      { method: 'POST', path: '/api/resources', detail: 'Write-through cache update' },
-    ],
-    challenges: [
-      'Reducing latency without breaking response consistency',
-      'Keeping cache and database in sync on writes',
-      'Maintaining predictable response times under load',
-    ],
-    results: [
-      'Latency dropped from 680ms to 210ms',
-      'Throughput raised from 210 to 480 rps',
-      'Error rate cut from 6.8% to 2.2%',
-    ],
-    stack: ['Python', 'FastAPI', 'MySQL', 'Redis'],
-    stackPercentages: [
-      { language: 'Python', percentage: 65 },
-      { language: 'FastAPI', percentage: 20 },
-      { language: 'MySQL', percentage: 10 },
-      { language: 'Redis', percentage: 5 },
-    ],
-    github:
-      import.meta.env.VITE_PROJECT3_GITHUB ||
-      'https://github.com/Mdehteshamulhaque1/API-Latency-reducer.git',
-    demo: '',
   },
 ]
 
 export const experience = [
   {
-    company: 'Qspider',
-    role: 'Backend Development Training / Internship',
-    period: '2025 - 2026',
+    company: 'Test Yantra Software Solutions (QSpiders)',
+    role: 'Python Developer Trainee',
+    location: 'New Delhi, India',
+    period: 'Mar 2026 to Sep 2026',
+    summary: 'Six months of industry training in Python, SQL, and Git, assessed through graded assignments and two shipped projects.',
     work: [
-      'Designed RESTful APIs using FastAPI with schema-first validation.',
-      'Modeled relational schemas in MySQL for transaction-heavy use cases.',
-      'Implemented authentication and role-based access controls for secure endpoints.',
-      'Collaborated on deployment checklists, API documentation, and testing workflows.',
+      'Covered Python in depth: OOP, decorators, generators, exception handling, file handling, and multi-threading.',
+      'Wrote SQL across 15+ assignments: joins, sub-queries, views, normalization, DDL, DML, DCL, and TCL.',
+      'Built two projects, a Flask web application and an AI-powered reel generator, with HTML, CSS, JavaScript, and Bootstrap.',
+      'Practiced Django: MVT architecture, models, form validation, CRUD, authentication, and sessions.',
+      'Worked with 5+ peers on Git feature branches to deliver tasks on schedule.',
     ],
+    tools: ['Python', 'SQL', 'Flask', 'Django', 'Git'],
   },
 ]
 
-export const achievements = [
+export const recognition = [
   {
-    category: 'DSA Problems Solved',
-    items: [
-      'Strengthened problem-solving skills in python while developing backend-focused applications and REST APIs.',
-    ],
+    title: 'AMD AI Premier League, IIT Delhi',
+    meta: 'Track 1',
+    detail: 'Built an LLM-based question-answering agent with prompt engineering, competing among 170+ teams from across India.',
   },
   {
-    category: 'Backend Engineering Projects',
-    items: [
-      'Built projects focused on API optimization, monitoring systems, authentication, and database integration.',
-    ],
+    title: '100+ LeetCode problems',
+    meta: 'Python',
+    detail: 'Data structures, algorithms, and problem solving.',
   },
   {
-    category: 'Python & FastAPI Development',
-    items: [
-      'Focused on scalable backend architecture, performance optimization, and clean API design.',
-    ],
-  },
-  {
-    category: 'Continuous Technical Growth',
-    items: [
-      'Actively improving SQL, System Design, DevOps fundamentals, and real-world development skills.',
-    ],
-  },
-]
-
-export const certifications = [
-  {
-    title: 'Python & SQL Professional Course',
-    courseTitle: 'QSpiders - Software Testing Training Institute',
-    issuer: 'PySpiders',
-    year: '2024',
-    issuedOn: '2024',
-    badge: 'PY-SQL',
-    level: 'Professional',
-    credentialId: 'PYSQL-2024',
-    logo: 'qspiders',
-    verifyUrl: '',
-    credential: 'Completed Python & SQL training covering programming, database queries, joins, and backend basics.',
-  },
-  {
-    title: 'Learning AI in Fintech Essential Training',
-    courseTitle: 'AI for Business · FinTech · Artificial Intelligence',
-    issuer: 'LinkedIn Learning',
-    year: '2026',
-    issuedOn: 'May 19, 2026',
-    badge: 'FIN-AI',
-    level: 'Professional',
-    credentialId: '48341e7c6096fe10d5ec5e627479cf90bcbe8cbaad01955b7732af016d2a7c07',
-    logo: 'linkedin',
-    verifyUrl: '',
-    credential: 'Completed LinkedIn Learning training on AI for Business, FinTech, and Artificial Intelligence with Shea Hanson, earning 4.40 NASBA CPE credits (Registry ID #140940).',
-  },
-  {
-    title: 'Cyber Awareness AI (Basic)',
-    courseTitle: 'Cybersecurity & AI Awareness',
-    issuer: 'Training Program',
-    year: '2024',
-    issuedOn: '2024',
-    badge: 'CYBER',
-    level: 'Basic',
-    credentialId: 'CYBER-AI-2024',
-    verifyUrl: '',
-    credential: 'Introductory awareness of cybersecurity practices and responsible AI usage.',
-  },
-  {
-    title: 'Professional Edge Certification',
-    courseTitle: 'Soft Skills & Professional Development',
-    issuer: 'Professional Development Program',
-    year: '2023',
-    issuedOn: '2023',
-    badge: 'EDGE',
-    level: 'Professional',
-    credentialId: 'EDGE-2023',
-    verifyUrl: '',
-    credential: 'Training focused on communication, workplace readiness, and professional growth.',
-  },
-]
-
-export const architectureBlocks = [
-  {
-    title: 'API Gateway',
-    detail: 'Routing, auth verification, rate limiting, and request tracing.',
-  },
-  {
-    title: 'Service Layer',
-    detail: 'FastAPI services with validation, business rules, and async tasks.',
-  },
-  {
-    title: 'Data Layer',
-    detail: 'MySQL models, indexes, query optimization, and caching strategy.',
-  },
-  {
-    title: 'Observability',
-    detail: 'Centralized logs, metrics dashboards, and alerting thresholds.',
-  },
-]
-
-export const systemDesigns = [
-  {
-    name: 'Payflow — Payment Reconciliation',
-    steps: ['Gateway Events', 'Queue', 'Reconciliation Worker', 'Rule Matcher', 'Audit Ledger'],
-    layers: [
-      { tier: 'Ingestion', components: ['Gateway Events', 'Event Queue'] },
-      { tier: 'Processing', components: ['Reconciliation Worker', 'Rule Matcher'] },
-      { tier: 'Storage', components: ['Audit Ledger', 'MySQL'] },
-    ],
-    explanation:
-      'Ensures deterministic matching and auditable settlement status updates with idempotent reprocessing.',
-  },
-  {
-    name: 'Infersight — Social Insights Pipeline',
-    steps: ['Data Ingestion', 'Cleaning & Normalization', 'Sentiment Analysis', 'Trend Aggregation', 'Insights API'],
-    layers: [
-      { tier: 'Ingestion', components: ['Social Data Sources', 'Data Ingestion'] },
-      { tier: 'Processing', components: ['Cleaning & Normalization', 'Sentiment Analysis', 'Trend Aggregation'] },
-      { tier: 'Output', components: ['Insights API'] },
-    ],
-    explanation:
-      'Processes raw social media data through a scalable pipeline to surface trends and sentiment signals as actionable insights.',
-  },
-  {
-    name: 'API Latency Reducer',
-    steps: ['Client Request', 'API Gateway', 'FastAPI Service', 'Redis Cache', 'MySQL'],
-    layers: [
-      { tier: 'Entry', components: ['Client Request', 'API Gateway'] },
-      { tier: 'Service', components: ['FastAPI Service', 'Redis Cache'] },
-      { tier: 'Data', components: ['MySQL'] },
-    ],
-    explanation:
-      'Uses cache-first strategy and query optimization to reduce latency while preserving response consistency.',
-  },
-]
-
-export const performanceData = [
-  { name: 'Baseline', latency: 680, throughput: 210, errors: 6.8 },
-  { name: 'Optimization', latency: 440, throughput: 320, errors: 4.9 },
-  { name: 'Caching', latency: 260, throughput: 430, errors: 3.1 },
-  { name: 'Current', latency: 210, throughput: 480, errors: 2.2 },
-]
-
-export const aiEngineering = {
-  intro:
-    'Applied AI and ML fundamentals, used in backend projects and fintech training — built with Python data pipelines and production-minded thinking.',
-  areas: [
-    {
-      icon: 'message',
-      title: 'Sentiment Analysis',
-      detail:
-        'Applied text scoring and classification in the Infersight pipeline to surface sentiment signals from raw social data.',
-    },
-    {
-      icon: 'trend',
-      title: 'AI in Fintech',
-      detail:
-        'Completed LinkedIn Learning AI in Fintech training (4.40 NASBA CPE) covering applied AI in financial workflows.',
-    },
-    {
-      icon: 'pipeline',
-      title: 'Data Pipelines for AI',
-      detail:
-        'Designed staged ingestion, cleaning, and normalization pipelines that prepare raw data for downstream analysis.',
-    },
-    {
-      icon: 'learn',
-      title: 'ML Learning Path',
-      detail:
-        'Actively studying ML fundamentals and applied AI to move from rule-based systems toward model-driven features.',
-    },
-  ],
-  roadmap: [
-    {
-      step: 'Foundations',
-      detail: 'Python, SQL, statistics, and data structuring basics.',
-    },
-    {
-      step: 'ML Fundamentals',
-      detail: 'Classification, regression, and evaluation practices.',
-    },
-    {
-      step: 'Applied AI',
-      detail: 'Fintech use cases, NLP and sentiment scoring, responsible AI.',
-    },
-    {
-      step: 'Production AI',
-      detail: 'Integrating models into FastAPI services with clean pipelines.',
-    },
-  ],
-}
-
-export const blogPosts = [
-  {
-    title: 'Payflow: Deterministic Payment Reconciliation in Fintech',
-    summary:
-      'How Payflow ingests gateway events, matches transactions deterministically, and keeps an auditable settlement ledger.',
-    readTime: '7 min read',
-    body: [
-      {
-        heading: 'The Problem',
-        text: 'Payment records coming from multiple gateways often drift out of sync. The same transaction can appear with different amounts, statuses, or timestamps depending on the source, so teams fall back to slow manual reconciliation. That delays settlements and leaves gaps in the audit trail.',
-      },
-      {
-        heading: 'The Approach',
-        text: 'Payflow decouples ingestion from reconciliation. Gateway events are pushed into a queue, a reconciliation worker picks them up, and a rule matcher resolves each transaction against a defined set of settlement rules. Every outcome is written to an audit ledger so the full lifecycle stays visible.',
-      },
-      {
-        heading: 'Deterministic Matching',
-        text: 'Matching is rule-based and deterministic: order ID, amount, currency, and a bounded timestamp window define whether two records refer to the same payment. Because the same inputs always produce the same result, reconciliation runs are consistent and easy to verify.',
-      },
-      {
-        heading: 'Idempotent Reprocessing',
-        text: 'Retries and re-runs never create duplicates. Each event carries an identity key, and the worker skips events that have already settled. This makes the pipeline safe to re-run during incident recovery or when new matching rules are deployed.',
-      },
-      {
-        heading: 'Outcomes',
-        text: 'Deterministic matching on every attempt, zero duplicate settlements thanks to idempotent reprocessing, and a full audit trail for every status change — so settlement teams can trust the numbers and auditors can trace any decision back to the source event.',
-      },
-    ],
-  },
-  {
-    title: 'Infersight: Turning Raw Social Data into Insights',
-    summary:
-      'A backend pipeline that collects, cleans, and analyzes social media data to surface trends and sentiment signals.',
-    readTime: '6 min read',
-    body: [
-      {
-        heading: 'The Problem',
-        text: 'Raw social media data is noisy, unstructured, and high-volume. Posts, comments, and mentions arrive in inconsistent formats, and useful signals — trends and sentiment — are buried under irrelevant content. Processing it efficiently matters as much as analyzing it.',
-      },
-      {
-        heading: 'The Pipeline',
-        text: 'Infersight is built as a staged pipeline: data ingestion, cleaning and normalization, sentiment analysis, trend aggregation, and an insights API. Each stage is isolated, so the pipeline can be scaled or replaced without touching the rest of the system.',
-      },
-      {
-        heading: 'Cleaning and Normalization',
-        text: 'Incoming text is normalized — casing, whitespace, URLs, and noise tokens are handled before analysis. This keeps downstream scoring consistent and prevents garbage inputs from skewing results.',
-      },
-      {
-        heading: 'Sentiment and Trend Analysis',
-        text: 'Cleaned records are scored for sentiment and grouped by recurring topics and keywords. Aggregation surfaces what is trending over time rather than forcing analysts to inspect individual posts.',
-      },
-      {
-        heading: 'Outcomes',
-        text: 'Large data-heavy workflows are handled efficiently, raw inputs are turned into actionable insights, and the backend stays focused on speed and clarity — exactly what a fast-moving insights team needs.',
-      },
-    ],
-  },
-  {
-    title: 'Reducing API Latency: Caching and Query Optimization',
-    summary:
-      'How caching, cleaner request handling, and better database access patterns cut response latency and raised throughput.',
-    readTime: '5 min read',
-    body: [
-      {
-        heading: 'The Problem',
-        text: 'Repeated requests were slowing down API responses and making the backend less efficient under load. Each call hit the database even when the answer had been computed moments earlier.',
-      },
-      {
-        heading: 'Cache-First Strategy',
-        text: 'A cache-first flow was added: fast reads are served from Redis, and the database is only touched on a miss. Repeating work was eliminated for the most frequent request patterns, which removed the biggest source of latency.',
-      },
-      {
-        heading: 'Cleaner Request Handling',
-        text: 'Request handling was streamlined end to end — validation moved earlier, redundant processing was removed, and the service layer was split so each endpoint only did the work it needed. That keeps response times predictable.',
-      },
-      {
-        heading: 'Query Optimization',
-        text: 'High-traffic read paths were profiled and tuned: indexes were added where queries scanned too much, and expensive joins were restructured. The result is a database access layer that scales with traffic instead of against it.',
-      },
-      {
-        heading: 'Measured Results',
-        text: 'Latency dropped from 680ms to 210ms, throughput climbed from 210 to 480 rps, and the error rate fell from 6.8% to 2.2% — while keeping the architecture maintainable and performance-first.',
-      },
-    ],
+    title: 'Certifications',
+    meta: 'QSpiders, LinkedIn Learning, NIIT',
+    detail: 'Python and SQL Professional Course; AI in Fintech Essential Training; Cyber Awareness; AI Basics.',
   },
 ]
