@@ -4,9 +4,11 @@ import Footer from './components/Footer'
 import HeroSection from './sections/HeroSection'
 import WorkSection from './sections/WorkSection'
 import AboutSection from './sections/AboutSection'
+import AISection from './sections/AISection'
 import ExperienceSection from './sections/ExperienceSection'
 import ContactSection from './sections/ContactSection'
 import {
+  aiEngineering,
   experience,
   highlights,
   mapLayers,
@@ -24,7 +26,7 @@ function App() {
   return (
     <>
       <Helmet>
-        <title>{`${profile.name}, ${profile.title.toLowerCase()}`}</title>
+        <title>{`${profile.name}, ${profile.title}`}</title>
       </Helmet>
       <a href="#work" className="skip">
         Skip to the work
@@ -39,6 +41,7 @@ function App() {
           mapLayers={mapLayers}
         />
         <AboutSection profile={profile} toolbox={toolbox} />
+        <AISection ai={aiEngineering} />
         <WorkSection projects={projects} />
         <ExperienceSection experience={experience} recognition={recognition} />
         <ContactSection profile={profile} />

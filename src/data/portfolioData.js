@@ -4,7 +4,7 @@
 export const profile = {
   name: import.meta.env.VITE_FULL_NAME || 'Ehteshamul Haque',
   location: import.meta.env.VITE_LOCATION || 'New Delhi, India',
-  title: 'Python backend engineer',
+  title: 'AI and backend engineer',
   photo: import.meta.env.VITE_PROFILE_PHOTO || '/profile-photo.jpg',
   email: import.meta.env.VITE_CONTACT_EMAIL || 'ehteshamulhaque736@gmail.com',
   github: import.meta.env.VITE_GITHUB_PROFILE || 'https://github.com/Mdehteshamulhaque1',
@@ -14,9 +14,9 @@ export const profile = {
   resumeFile: import.meta.env.VITE_RESUME_FILE || '/resume.pdf',
   availability: 'Open to work',
   headline:
-    'I build APIs that stay fast and safe under load: caching and rate limits in front, clean data models behind, and tests and CI around all of it.',
+    'I build AI-backed APIs that stay fast and safe under load: semantic caches and guardrails in front, clean data models behind, and tests and CI around all of it.',
   about: [
-    'I am a Python backend engineer and a 2026 B.Tech CSE graduate. I like the layer between a request and the database: how it is authenticated, throttled, cached, stored, and traced, and how to prove it works with numbers instead of adjectives.',
+    'I am an AI and backend engineer and a 2026 B.Tech CSE graduate. I like the layer between a request and the database: how it is authenticated, throttled, cached, stored, and traced, and how to prove it works with numbers instead of adjectives.',
     'My two main projects show that from two sides. API Optimizer is about speed and cost: an AI answer gateway whose shared semantic cache answers repeat questions 3.3× faster at zero model cost, with Esone, a search app, running on top of it. AdmitOne is about trust: a multi-tenant visitor platform with signed, single-use QR passes and a full audit trail. Both are deployed on Render, Vercel, and Supabase and tested in CI, and the gateway also runs on Kubernetes with autoscaling.',
   ],
   facts: [
@@ -37,8 +37,9 @@ export const highlights = [
 
 // Toolbox, grouped by the same layers as the platform map.
 export const toolbox = [
+  { layer: 'AI and models', items: ['Google Gemini', 'Embeddings', 'RAG with ChromaDB', 'Prompt engineering', 'Semantic caching', 'Guardrails and PII masking'] },
   { layer: 'Edge and auth', items: ['FastAPI', 'Django REST Framework', 'Flask', 'JWT and bcrypt', 'RBAC', 'Rate limiting'] },
-  { layer: 'Process', items: ['Python', 'SQL', 'SQLAlchemy 2 (async)', 'Pydantic v2', 'Google Gemini', 'RAG with ChromaDB'] },
+  { layer: 'Process', items: ['Python', 'SQL', 'SQLAlchemy 2 (async)', 'Pydantic v2'] },
   { layer: 'Store', items: ['PostgreSQL', 'MySQL', 'Redis', 'Supabase', 'Alembic migrations'] },
   { layer: 'Ship and observe', items: ['Docker', 'Kubernetes (k3d)', 'GitHub Actions', 'Render and Vercel', 'pytest and k6', 'Prometheus'] },
 ]
@@ -345,3 +346,152 @@ export const recognition = [
     detail: 'Python and SQL Professional Course; AI in Fintech Essential Training; Cyber Awareness; AI Basics.',
   },
 ]
+
+/* ------------------------------------------------------------------
+   AI engineering. The model-facing layer of API Optimizer, written as
+   a system rather than a list of libraries. Every number below is
+   already measured in the case study above.
+   ------------------------------------------------------------------ */
+export const aiEngineering = {
+  role: 'LLM systems · Retrieval · Guardrails',
+  lede:
+    'The AI work is not a wrapper around a model call. It is a gateway with a semantic cache, retrieval, guardrails, and a bill for every token — built and measured like any other backend system.',
+  stats: [
+    { value: '3.3×', label: 'faster on a repeat question' },
+    { value: '₹0', label: 'model cost on a cache hit' },
+    { value: '0.92', label: 'similarity gate, with number and date checks' },
+    { value: '1 call', label: 'for 100 identical new questions' },
+  ],
+  stages: [
+    {
+      id: 'guard',
+      n: '01',
+      name: 'Guardrails',
+      detail:
+        'Prompt-injection patterns are rejected and personal data is masked before anything reaches a model. A question holding a phone number is never written to a cache.',
+      tech: ['Injection blocking', 'PII masking'],
+      example: '“call me on 98…” → masked before storage',
+    },
+    {
+      id: 'exact',
+      n: '02',
+      name: 'Exact cache',
+      detail:
+        'A hash of the question is checked in Redis first. A hit returns in milliseconds at zero model cost. This is where the 4.2 s to 1.3 s median comes from.',
+      tech: ['Redis', 'Question hash'],
+      example: 'Repeat question → 1.3 s, ₹0',
+    },
+    {
+      id: 'semantic',
+      n: '03',
+      name: 'Semantic cache',
+      detail:
+        'An embedding match at 0.92 similarity reuses an answer only when numbers, dates, and time words agree. A lexical fallback covers cases the embedding is unsure about.',
+      tech: ['Embeddings', 'ChromaDB'],
+      example: '“population in 2010” ≠ “population in 2020”',
+    },
+    {
+      id: 'model',
+      n: '04',
+      name: 'Model',
+      detail:
+        'A true miss calls Gemini under a Redis lock, so a stampede of identical questions causes one call. Retries, a fallback model, and a circuit breaker cover outages.',
+      tech: ['Google Gemini', 'Redis lock', 'Fallback'],
+      example: '100 identical new questions → 1 call',
+    },
+    {
+      id: 'web',
+      n: '05',
+      name: 'Web and RAG',
+      detail:
+        'On UNKNOWN, the gateway walks Wikipedia, then DuckDuckGo and Wikidata, then Brave or Google, trusted domains first. Uploaded documents answer through a ChromaDB knowledge base.',
+      tech: ['Web fallback', 'RAG', 'ChromaDB'],
+      example: 'UNKNOWN → sources → grounded answer',
+    },
+    {
+      id: 'serve',
+      n: '06',
+      name: 'Serve and bill',
+      detail:
+        'Answers live for 2 hours, 10 minutes if time-sensitive, and never if they contain PII. Tokens, latency, and rupee cost are logged against an ID such as esone:7, never an identity.',
+      tech: ['Per-user billing', 'Telemetry'],
+      example: 'esone:7 → cost, p50 / p95 / p99',
+    },
+  ],
+  capabilities: [
+    {
+      icon: 'Cpu',
+      title: 'LLM gateway',
+      body: 'One entry point for every model call: routing, retries, a fallback model, and a circuit breaker. Swapping providers later is a config change, not a rewrite.',
+      tags: ['Routing', 'Resilience'],
+      metric: '64 API routes',
+    },
+    {
+      icon: 'Layers',
+      title: 'Semantic caching',
+      body: 'Exact and embedding caches in front of the model, with hard rules so numbers and dates can never be answered from a near-miss question.',
+      tags: ['Redis', 'ChromaDB'],
+      metric: '3.3× faster',
+    },
+    {
+      icon: 'BookOpen',
+      title: 'RAG knowledge base',
+      body: 'Documents are embedded, stored, and retrieved to ground answers in measured facts instead of model recall. An assistant answers from the same numbers.',
+      tags: ['Retrieval', 'Grounding'],
+      metric: '8 data models',
+    },
+    {
+      icon: 'Shield',
+      title: 'Guardrails',
+      body: 'Injection blocking, PII masking, and a cache policy that refuses to keep personal data. Safety is a step in the pipeline, not a hope.',
+      tags: ['Privacy', 'Prompt safety'],
+      metric: '0 PII cached',
+    },
+    {
+      icon: 'Terminal',
+      title: 'Prompt engineering',
+      body: 'Prompts designed to say UNKNOWN when evidence is missing, validated against real questions and judged in competition with 170+ teams.',
+      tags: ['Evaluation', 'AMD AI League'],
+      metric: '170+ teams',
+    },
+    {
+      icon: 'Activity',
+      title: 'Evaluation',
+      body: 'Latency percentiles, hit rate, token cost, and real-versus-noise telemetry are measured in production data and covered by automated tests.',
+      tags: ['Observability', 'pytest'],
+      metric: '288 tests',
+    },
+  ],
+  trace: {
+    note: 'Illustrative replay of the real pipeline in API Optimizer. Timings shown are the measured medians, not a live model call.',
+    modes: [
+      {
+        id: 'hit',
+        label: 'Repeat question',
+        question: 'What was the median answer time after caching?',
+        outcome: 'Cache hit · 1.3 s · ₹0 model cost',
+        path: ['guard', 'exact', 'serve'],
+        notes: {
+          guard: 'Clean question, nothing personal to mask.',
+          exact: 'Hash found in Redis. No model call.',
+          serve: 'Stored answer returned, cost logged as ₹0.',
+        },
+      },
+      {
+        id: 'miss',
+        label: 'New question',
+        question: 'What is the Gemini token price today?',
+        outcome: 'Model + web · 4.2 s · billed to esone:7',
+        path: ['guard', 'exact', 'semantic', 'model', 'web', 'serve'],
+        notes: {
+          guard: 'Time word “today” is kept for the freshness check.',
+          exact: 'No hash match.',
+          semantic: 'No safe match: time-sensitive words must agree.',
+          model: 'Redis lock taken. Gemini answers under the lock.',
+          web: 'UNKNOWN triggers trusted-domain web fallback.',
+          serve: 'Fresh answer cached for 10 minutes, then billed.',
+        },
+      },
+    ],
+  },
+}

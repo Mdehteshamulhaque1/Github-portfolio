@@ -1,7 +1,8 @@
-# Backend Engineer Portfolio 
+# AI + Backend Engineer Portfolio 
 - React + Vite
 - Tailwind CSS v4
 - Framer Motion animations
+- Dedicated AI Engineering section: LLM gateway, semantic caching, RAG, guardrails, and an interactive pipeline trace
 - Recharts performance visualizations
 - Dynamic GitHub API integration
 - Dark/light mode with localStorage persistence
@@ -103,6 +104,7 @@ http://localhost:8000/api/health
 
 - Replace name, links, and email in src/data/portfolioData.js
 - Replace project links and metrics in src/data/portfolioData.js
+- Edit `aiEngineering` in src/data/portfolioData.js to change the AI section stats, pipeline stages, trace examples, and capability cards
 - Replace public/resume.pdf with your real resume file
 - Optionally add your own OG image in public/
 

@@ -60,7 +60,7 @@ function ContactSection({ profile }) {
       <div className="wrap contact-grid">
         <div>
           <h2 id="contact-title" className="contact-title">
-            Hiring a backend engineer?
+            Hiring an AI or backend engineer?
           </h2>
           <p className="contact-lede">
             I am open to entry-level backend roles in {profile.location.split(',')[0]} or remote. Email is the fastest

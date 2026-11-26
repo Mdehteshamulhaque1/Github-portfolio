@@ -5,6 +5,7 @@ import { useClock } from '../hooks/useClock'
 
 const links = [
   ['About', '#about'],
+  ['AI', '#ai'],
   ['Work', '#work'],
   ['Experience', '#experience'],
   ['Contact', '#contact'],
