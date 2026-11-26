@@ -11,7 +11,7 @@ export const profile = {
   linkedin: import.meta.env.VITE_LINKEDIN_PROFILE || 'https://www.linkedin.com/in/mdehteshamulhaque',
   twitter: import.meta.env.VITE_TWITTER_PROFILE || 'https://x.com/Mdehteshamulhq',
   leetcode: import.meta.env.VITE_LEETCODE_PROFILE || 'https://leetcode.com/u/Mdehteshamulhaque/',
-  resumeFile: import.meta.env.VITE_RESUME_FILE || '/resume.pdf',
+  resumeFile: import.meta.env.VITE_RESUME_FILE || '/MD_Ehteshamul-1.pdf',
   availability: 'Open to work',
   headline:
     'I build AI-backed APIs that stay fast and safe under load: semantic caches and guardrails in front, clean data models behind, and tests and CI around all of it.',
